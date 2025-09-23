@@ -3,7 +3,7 @@ import React from 'react';
 const SelectedSector = () => {
     return (
         <div>
-            i am koli
+            i am virat
         </div>
     );
 };
