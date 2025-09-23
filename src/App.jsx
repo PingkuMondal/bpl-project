@@ -6,25 +6,29 @@ import AvailableSector from './component/Available/AvailableSector'
 import Navbar from './component/Nav/Navbar'
 import SelectedSector from './component/Selected/SelectedSector'
 
+
 const fetchData=async()=>{
   const res= await fetch("/player.json")
   return res.json()
 }
 
 
-
-function App() {
 const fetchPromise = fetchData()
+function App() {
+
 
 
  const [Toggle,SetToggle]=useState(true)
+ const [availableDollar,setAvailableDollar]=useState(2000000)
 
   return (
     
     <>
+    
+    
    
      
-     <Navbar></Navbar>
+     <Navbar availableDollar={availableDollar}></Navbar>
       <div className="flex justify-between">
       <h1>available players</h1>
       <div>
@@ -35,7 +39,7 @@ const fetchPromise = fetchData()
      
 
      {
-    Toggle===true?<Suspense fallback={<div>Loading...</div>} ><AvailableSector key={fetchData.player_name}  fetchPromise={fetchPromise}></AvailableSector></Suspense>
+    Toggle===true?<Suspense fallback={<div>Loading...</div>} ><AvailableSector availableDollar={availableDollar} setAvailableDollar={setAvailableDollar} key={fetchData.player_name}  fetchPromise={fetchPromise}></AvailableSector></Suspense>
      : <SelectedSector></SelectedSector>
      }
 
